@@ -36,7 +36,7 @@ namespace MiniGTA {
             if (data==null) return false;
             if (economy) economy.Cash=data.cash;
             if (needs) { needs.Hunger=data.hunger; needs.Thirst=data.thirst; needs.Energy=data.energy; }
-            if (wanted) wanted.Stars=Mathf.Clamp(data.wantedStars,0,5);
+            if (wanted) wanted.Stars=Mathf.Clamp(data.wantedStars,0,5);\n            if (jobs) jobs.RestoreCompletedTasks(data.completedJobTasks);
             if (player) player.position=new Vector3(data.playerX,data.playerY,data.playerZ);
             return true;
         }
