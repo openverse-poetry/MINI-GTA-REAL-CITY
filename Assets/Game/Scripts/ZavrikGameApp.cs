@@ -41,6 +41,8 @@ namespace MiniGTA {
         }
 
         public void StartNewGame() {
+            PlayerPrefs.DeleteKey("MINI_GTA_REAL_CITY_SAVE_V2");
+            PlayerPrefs.Save();
             Time.timeScale = 1f;
             mode = AppMode.Playing;
             Cursor.lockState = CursorLockMode.Locked;
@@ -86,6 +88,8 @@ namespace MiniGTA {
         }
 
         void ExitApplication() {
+            SaveGameSystem save = FindObjectOfType<SaveGameSystem>();
+            if (save) save.Save();
             Time.timeScale = 1f;
             Application.Quit();
 #if UNITY_EDITOR
