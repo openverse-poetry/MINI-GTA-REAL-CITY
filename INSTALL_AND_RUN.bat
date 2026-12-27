@@ -1,18 +1,20 @@
 @echo off
 setlocal
-title MINI GTA REAL CITY - Setup
-set "REPO=https://github.com/openverse-poetry/MINI-GTA-REAL-CITY-123"
-set "ZIP=%TEMP%\MINI-GTA-REAL-CITY-123.zip"
-set "EXTRACT=%TEMP%\MINI-GTA-EXTRACT"
-set "DEST=%USERPROFILE%\Documents\MINI-GTA-REAL-CITY"
+title ZAVRIK CITY - Unity Project Setup
+set "REPO=https://github.com/openverse-poetry/MINI-GTA-REAL-CITY"
+set "ZIP=%TEMP%\ZAVRIK-CITY-main.zip"
+set "EXTRACT=%TEMP%\ZAVRIK-CITY-EXTRACT"
+set "DEST=%USERPROFILE%\Documents\ZAVRIK-CITY"
 
 echo.
-echo ===== MINI GTA: REAL CITY setup =====
-echo Downloading repository archive...
-where curl >nul 2>nul || (echo curl not found. Use Windows 10/11 or install curl.& pause & exit /b 1)
+echo ============================================
+echo   ZAVRIK CITY - Project Setup
+echo ============================================
+echo.
+where curl >nul 2>nul || (echo curl is missing. Use Windows 10/11 or install curl.& pause & exit /b 1)
 curl -L --fail "%REPO%/archive/refs/heads/main.zip" -o "%ZIP%"
 if errorlevel 1 (
-  echo Download failed. This repository is private; authenticate to GitHub in your browser and retry.
+  echo Download failed. If the repository is private, sign in to GitHub and download the ZIP from the repository page.
   pause
   exit /b 1
 )
@@ -20,12 +22,14 @@ if exist "%EXTRACT%" rmdir /s /q "%EXTRACT%"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '%ZIP%' -DestinationPath '%EXTRACT%' -Force"
 if errorlevel 1 (echo Extraction failed.& pause& exit /b 1)
 if not exist "%DEST%" mkdir "%DEST%"
-xcopy "%EXTRACT%\MINI-GTA-REAL-CITY-123-main\*" "%DEST%\" /E /I /Y >nul
-echo Project saved to: %DEST%
-start "" "%DEST%"
-start "" "roblox-studio:"
+xcopy "%EXTRACT%\MINI-GTA-REAL-CITY-main\*" "%DEST%\" /E /I /Y >nul
+if errorlevel 1 (echo Project copy failed.& pause& exit /b 1)
 echo.
-echo Studio launch requested. Follow INSTALL_GUIDE.md to place scripts.
-echo A standard BAT cannot inject scripts into an open Studio session automatically.
+echo Project copied to: %DEST%
+echo.
+echo Open this folder in Unity Hub as an existing project.
+echo Use Unity 2022.3.20f1 and install Windows Build Support (Mono).
+echo After Unity opens and imports the project, run BUILD_WINDOWS_EXE.bat.
+start "" "%DEST%"
 pause
 endlocal
