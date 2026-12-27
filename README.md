@@ -18,10 +18,10 @@ This repository is migrating from its original Roblox prototype to Unity 3D. The
 - Space: jump
 - E: enter or exit the nearby car
 - F: complete a delivery near the glowing marker
-- Escape: release cursor
+- B: properties, jobs and survival services\n- V: vehicle dealership\n- P: ZAVRIK OS phone\n- F1/F2: start/end job shift / complete job task\n- F5/F9: save / load\n- Escape: release cursor
 
 ## Included
-Procedural city grid, third-person controller and camera, arcade car, cash HUD, delivery mission. This is a playable foundation prototype, not a finished GTA-scale game. Save/load, traffic AI, police, detailed art, audio and optimization are future milestones.
+Procedural city grid, third-person controller and camera, arcade car, cash HUD, delivery mission, local save/load, wanted system, prototype police pursuit, wildlife, property/business menu and vehicle dealership. This remains a foundation prototype, not a finished GTA-scale game; detailed art, audio, traffic simulation and optimization remain future work.
 
 See ARCHITECTURE.md and DEVELOPMENT_LOG.md.
 
