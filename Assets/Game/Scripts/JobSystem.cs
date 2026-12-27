@@ -6,7 +6,7 @@ namespace MiniGTA {
   public GameEconomy economy;public CityJob CurrentJob=CityJob.Courier;public bool OnShift{get;private set;}public int completedTasks{get;private set;}
   public event Action<CityJob,bool> ShiftChanged;public event Action<int> TaskPaid;
   public int RewardForCurrentJob{get{switch(CurrentJob){case CityJob.TaxiDriver:return 180;case CityJob.Trucker:return 420;case CityJob.PoliceOfficer:return 260;case CityJob.Mechanic:return 220;case CityJob.Farmer:return 160;case CityJob.Entrepreneur:return 500;default:return 140;}}}
-  void Update(){if(ZavrikGameApp.IsPaused)return;if(Input.GetKeyDown(KeyCode.F1)){if(OnShift)EndShift();else StartShift();}if(Input.GetKeyDown(KeyCode.F2))CompleteTask();}
+  void Update(){if(ZavrikGameApp.IsPaused||Cursor.lockState!=CursorLockMode.Locked)return;if(Input.GetKeyDown(KeyCode.F1)){if(OnShift)EndShift();else StartShift();}if(Input.GetKeyDown(KeyCode.F2))CompleteTask();}
   public void RestoreCompletedTasks(int value){completedTasks=Mathf.Max(0,value);}
   public void SetJob(CityJob job){if(OnShift)EndShift();CurrentJob=job;}
   public void StartShift(){if(OnShift)return;OnShift=true;ShiftChanged?.Invoke(CurrentJob,true);}
