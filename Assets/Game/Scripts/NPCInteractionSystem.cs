@@ -7,7 +7,7 @@ namespace MiniGTA {
   CitizenNPCAgent[] citizens=new CitizenNPCAgent[0];WildlifeAgent[] animals=new WildlifeAgent[0];
   float scanTimer,messageTimer;string message="";GUIStyle promptStyle,dialogStyle;
   void Update(){
-   if(ZavrikGameApp.IsPaused)return;
+   if(ZavrikGameApp.IsPaused||Cursor.lockState!=CursorLockMode.Locked)return;
    messageTimer-=Time.deltaTime;scanTimer-=Time.deltaTime;
    if(scanTimer<=0){citizens=FindObjectsOfType<CitizenNPCAgent>();animals=FindObjectsOfType<WildlifeAgent>();scanTimer=.25f;FindNearest();}
    if(Input.GetKeyDown(KeyCode.T)){
