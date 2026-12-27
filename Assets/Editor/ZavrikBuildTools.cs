@@ -50,7 +50,7 @@ namespace MiniGTA.EditorTools {
   static void EnsureStartupScene(){
    string directory=Path.GetDirectoryName(StartupScenePath);if(!Directory.Exists(directory))Directory.CreateDirectory(directory);
    if(!File.Exists(StartupScenePath)){
-    Scene scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);scene.name="ZAVRIK CITY Main Menu";
+    Scene scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
     RenderSettings.ambientLight=new Color(.22f,.25f,.3f);RenderSettings.fog=false;EditorSceneManager.SaveScene(scene,StartupScenePath);
    }
   }
