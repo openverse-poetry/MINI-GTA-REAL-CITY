@@ -40,7 +40,7 @@ namespace MiniGTA {
    propertySystem.economy=economy;
    var hunting=p.AddComponent<HuntingFishingSystem>();
    hunting.economy=economy;
-   var phone=new GameObject("ZAVRIK OS").AddComponent<ZavrikPhone>();
+   var policeCar=GameObject.CreatePrimitive(PrimitiveType.Cube);\n   policeCar.name="Police Patrol (prototype)";\n   policeCar.transform.position=new Vector3(0,.7f,-45);\n   policeCar.transform.localScale=new Vector3(2.2f,1.2f,4.2f);\n   policeCar.GetComponent<Renderer>().material.color=new Color(.04f,.12f,.32f);\n   var policeAI=policeCar.AddComponent<PolicePursuitAI>();\n   policeAI.target=p.transform; policeAI.wanted=wanted;\n\n   var phone=new GameObject("ZAVRIK OS").AddComponent<ZavrikPhone>();
    phone.economy=economy; phone.wanted=wanted; phone.needs=needs;
 
    var save=new GameObject("Save System").AddComponent<SaveGameSystem>();
