@@ -2,7 +2,7 @@ using UnityEngine;
 namespace MiniGTA {
  /// <summary>Player-facing proximity prompts: T talks to residents, R feeds nearby wildlife.</summary>
  public class NPCInteractionSystem:MonoBehaviour {
-  public GameEconomy economy;public float interactionRadius=3.4f;
+  public GameEconomy economy;public float interactionRadius=8f;
   CitizenNPCAgent nearestCitizen;WildlifeAgent nearestAnimal;
   CitizenNPCAgent[] citizens=new CitizenNPCAgent[0];WildlifeAgent[] animals=new WildlifeAgent[0];
   float scanTimer,messageTimer;string message="";GUIStyle promptStyle,dialogStyle;
