@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace MiniGTA {
-    /// <summary>Prototype interactions: H hunts a nearby wildlife placeholder; F fishes near water.</summary>
+    /// <summary>Prototype interactions: H hunts a nearby wildlife animal; G fishes near water.</summary>
     public class HuntingFishingSystem : MonoBehaviour {
         public GameEconomy economy;
         public float interactionDistance = 5f;
