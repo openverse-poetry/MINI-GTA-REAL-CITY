@@ -9,6 +9,7 @@ namespace MiniGTA {
         static ZavrikGameApp instance;
         AppMode mode = AppMode.MainMenu;
         GUIStyle titleStyle, subtitleStyle, buttonStyle, hintStyle;
+        int ignoreEscapeFrame = -1;
         bool showSettings;
         int qualityIndex;
         readonly string[] qualityNames = { "Low", "Medium", "High" };
@@ -33,7 +34,7 @@ namespace MiniGTA {
         }
 
         void Update() {
-            if (mode != AppMode.Playing || !Input.GetKeyDown(KeyCode.Escape)) return;
+            if (mode != AppMode.Playing || !Input.GetKeyDown(KeyCode.Escape) || ignoreEscapeFrame == Time.frameCount) return;
             CitySystemsPanel systems = FindObjectOfType<CitySystemsPanel>();
             ZavrikPhone phone = FindObjectOfType<ZavrikPhone>();
             if ((systems && systems.IsOpen) || (phone && phone.IsOpen)) return;
@@ -67,6 +68,8 @@ namespace MiniGTA {
                 if (save) { save.Load(); yield break; }
             }
         }
+
+        public static void SuppressPauseForFrame() { if (instance) instance.ignoreEscapeFrame = Time.frameCount; }
 
         void PauseGame() {
             mode = AppMode.Paused;
