@@ -14,7 +14,7 @@ namespace MiniGTA {
    if(visible&&Input.GetKeyDown(KeyCode.Escape))Close();
   }
   void Open(int next){if(visible&&tab==next){Close();return;}visible=true;tab=next;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
-  void Close(){visible=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
+  void Close(){visible=false;Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;ZavrikGameApp.SuppressPauseForFrame();}
   void OnGUI(){
    if(!visible)return;
    if(title==null){title=new GUIStyle(GUI.skin.label);title.fontSize=22;title.fontStyle=FontStyle.Bold;title.normal.textColor=Color.white;body=new GUIStyle(GUI.skin.label);body.fontSize=15;body.normal.textColor=Color.white;}
