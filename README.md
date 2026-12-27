@@ -18,7 +18,7 @@ This repository is migrating from its original Roblox prototype to Unity 3D. The
 - Space: jump
 - E: enter or exit the nearby car
 - F: complete a delivery near the glowing marker
-- B: properties, jobs and survival services\n- V: vehicle dealership\n- P: ZAVRIK OS phone\n- F1/F2: start/end job shift / complete job task\n- F5/F9: save / load\n- Escape: release cursor
+- B: properties, jobs and survival services\n- V: vehicle dealership\n- T: talk to a nearby citizen\n- R: feed a nearby animal ($10)\n- P: ZAVRIK OS phone\n- F1/F2: start/end job shift / complete job task\n- F5/F9: save / load\n- Escape: release cursor
 
 ## Included
 Procedural city grid, third-person controller and camera, arcade car, cash HUD, delivery mission, local save/load, wanted system, prototype police pursuit, wildlife, property/business menu and vehicle dealership. This remains a foundation prototype, not a finished GTA-scale game; detailed art, audio, traffic simulation and optimization remain future work.
@@ -86,3 +86,20 @@ New integrated systems in this milestone:
 - F5 / F9: save / load.
 
 The world, cars, police and wildlife still use prototype geometry and simple arcade logic. This repository has not been run through the Unity Editor or a player build in this environment; open it in Unity 2022.3 LTS or newer and check the Console before packaging.
+
+
+## Expansion milestone 04 — living city
+
+The city now creates a local population of 20 autonomous residents and 45 wildlife agents at runtime.
+
+- Shared 24-hour city clock; one full in-game day takes 24 real minutes.
+- Dynamic day/night directional lighting.
+- Residents have names, roles, home/work/leisure points and a daily schedule: morning preparation, commute, work, lunch, afternoon work, leisure and sleep.
+- Residents use simple obstacle-aware steering, turn toward nearby players and pause for conversations.
+- Procedural character motion animates arms, legs and body while walking; no external animation packs are required.
+- Wildlife species include wolves, bears, foxes, hares, deer, boars and birds.
+- Animals roam, graze, drink, rest at night, flee from the player or defend territory depending on species.
+- Procedural quadruped and bird motion is included; feeding a nearby animal builds temporary trust and it follows the player.
+- Press T to talk to a nearby resident; press R to feed a nearby animal for $10. H remains hunting.
+
+These are lightweight prototype AI and procedural animations built from primitive meshes. They are not motion-captured characters, full NavMesh pathfinding or advanced animal simulation. See [EXPANSION_MILESTONE_04.md](EXPANSION_MILESTONE_04.md).
