@@ -9,6 +9,7 @@ namespace MiniGTA {
         public bool IsOpen { get; private set; }
         GUIStyle titleStyle, bodyStyle;
         void Update() {
+            if (ZavrikGameApp.IsPaused) return;
             if (Input.GetKeyDown(KeyCode.P)) {
                 IsOpen = !IsOpen;
                 Cursor.lockState = IsOpen ? CursorLockMode.None : CursorLockMode.Locked;
