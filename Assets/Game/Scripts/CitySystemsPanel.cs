@@ -40,8 +40,8 @@ namespace MiniGTA {
    if(GUI.Button(new Rect(x+180,y+345,150,34),"Next job")&&jobs)jobs.SetJob((CityJob)(((int)jobs.CurrentJob+1)%System.Enum.GetValues(typeof(CityJob)).Length));
    if(GUI.Button(new Rect(x+338,y+345,175,34),jobs&&jobs.OnShift?"End shift (F1)":"Start shift (F1)")&&jobs){if(jobs.OnShift)jobs.EndShift();else jobs.StartShift();}
    GUI.Label(new Rect(x+22,y+390,w-44,24),"Needs & supplies",body);
-   if(GUI.Button(new Rect(x+22,y+420,150,34),"Meal  $25")&&economy&&needs&&economy.Cash>=25){economy.Cash-=25;needs.Eat(35);}
-   if(GUI.Button(new Rect(x+180,y+420,150,34),"Water  $15")&&economy&&needs&&economy.Cash>=15){economy.Cash-=15;needs.Drink(40);}
+   if(GUI.Button(new Rect(x+22,y+420,150,34),"Meal  $25")&&economy&&needs&&economy.Cash>=25){economy.TrySpend(25);needs.Eat(35);}
+   if(GUI.Button(new Rect(x+180,y+420,150,34),"Water  $15")&&economy&&needs&&economy.Cash>=15){economy.TrySpend(15);needs.Drink(40);}
    if(GUI.Button(new Rect(x+338,y+420,175,34),"Rest  +50 energy")&&needs)needs.Sleep(50f/12f);
   }
   void DrawVehicles(float x,float y,float w){
@@ -60,7 +60,7 @@ namespace MiniGTA {
   }
   void BuyVehicle(VehicleSpec spec){
    if(!economy||!player||economy.Cash<spec.purchasePrice)return;
-   economy.Cash-=spec.purchasePrice;
+   if(!economy.TrySpend(spec.purchasePrice))return;
    GameObject car=GameObject.CreatePrimitive(PrimitiveType.Cube);car.transform.position=player.position+player.forward*5+player.right*2;car.transform.rotation=player.rotation;car.transform.localScale=new Vector3(2,1,4);
    car.GetComponent<Renderer>().material.color=new Color(Random.Range(.15f,.9f),Random.Range(.15f,.9f),Random.Range(.15f,.9f));
    ArcadeCarController controller=car.AddComponent<ArcadeCarController>();controller.ApplySpec(spec);controller.cameraRig=cameraRig;controller.worldStreamer=worldStreamer;controller.police=police;
