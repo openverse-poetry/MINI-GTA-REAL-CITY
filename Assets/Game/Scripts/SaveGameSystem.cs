@@ -19,7 +19,7 @@ namespace MiniGTA {
   }
   public bool Load(){
    if(!PlayerPrefs.HasKey(SaveKey))return false;MiniGTASaveData d=JsonUtility.FromJson<MiniGTASaveData>(PlayerPrefs.GetString(SaveKey));if(d==null)return false;
-   if(economy)economy.Cash=d.cash;if(needs)needs.Restore(d.hunger,d.thirst,d.energy);if(wanted)wanted.RestoreStars(d.wantedStars);
+   if(economy)economy.SetCash(d.cash);if(needs)needs.Restore(d.hunger,d.thirst,d.energy);if(wanted)wanted.RestoreStars(d.wantedStars);
    if(jobs){jobs.RestoreCompletedTasks(d.completedJobTasks);jobs.SetJob((CityJob)Mathf.Clamp(d.currentJob,0,System.Enum.GetValues(typeof(CityJob)).Length-1));}
    if(properties)properties.RestoreOwnedMask(d.ownedProperties);if(hunting)hunting.RestoreProgress(d.fishCaught,d.trophiesSold);
    if(player)player.position=new Vector3(d.playerX,d.playerY,d.playerZ);return true;
