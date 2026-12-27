@@ -7,7 +7,7 @@ namespace MiniGTA {
   public WildlifeKind kind;public WildlifeBehaviour Behaviour{get;private set;}=WildlifeBehaviour.Wandering;
   public float moveSpeed=2f,roamRadius=18f,awarenessRadius=10f;public Transform Player;public CityWorldClock Clock;
   public bool CanBeFed{get{return Time.time>=friendlyUntil;}}
-  Vector3 home,destination;float chooseTimer,friendlyUntil,fleeTimer,stepPhase;Transform body,head,leftFront,rightFront,leftBack,rightBack,leftWing,rightWing;
+  Vector3 home,destination;float chooseTimer,friendlyUntil,fleeTimer,stepPhase,dwellTimer;Transform body,head,leftFront,rightFront,leftBack,rightBack,leftWing,rightWing;
   public void Initialize(WildlifeKind animal,float speed,float radius,Transform player,CityWorldClock clock){
    kind=animal;moveSpeed=speed;roamRadius=radius;Player=player;Clock=clock;home=transform.position;BuildVisuals();PickDestination();
   }
@@ -23,13 +23,17 @@ namespace MiniGTA {
    }
    if(fleeTimer>0){fleeTimer-=Time.deltaTime;Behaviour=WildlifeBehaviour.Fleeing;MoveTo(destination,moveSpeed*1.5f);Animate(true);return;}
    ChooseDailyBehaviour();
-   if(Behaviour==WildlifeBehaviour.Wandering||Behaviour==WildlifeBehaviour.Grazing||Behaviour==WildlifeBehaviour.Drinking){if(chooseTimer<=0||FlatDistance(destination,transform.position)<1.1f)PickDestination();MoveTo(destination,Behaviour==WildlifeBehaviour.Grazing?moveSpeed*.45f:moveSpeed);Animate(true);}
-   else Animate(false);
+   if(Behaviour==WildlifeBehaviour.Wandering||Behaviour==WildlifeBehaviour.Grazing||Behaviour==WildlifeBehaviour.Drinking){
+    if(FlatDistance(destination,transform.position)>1.1f){MoveTo(destination,Behaviour==WildlifeBehaviour.Grazing?moveSpeed*.45f:moveSpeed);Animate(true);}
+    else{dwellTimer-=Time.deltaTime;Animate(false);if(dwellTimer<=0)chooseTimer=0;}
+   }else Animate(false);
   }
   void ChooseDailyBehaviour(){
    if(Clock&&Clock.IsNight&&kind!=WildlifeKind.Wolf&&kind!=WildlifeKind.Fox){Behaviour=WildlifeBehaviour.Resting;return;}
    if(chooseTimer>0)return;
    int action=Random.Range(0,4);Behaviour=action==0?WildlifeBehaviour.Grazing:(action==1?WildlifeBehaviour.Drinking:WildlifeBehaviour.Wandering);
+   Vector2 p=Random.insideUnitCircle*roamRadius;destination=home+new Vector3(p.x,0,p.y);
+   chooseTimer=Random.Range(8f,15f);dwellTimer=Random.Range(3f,7f);
   }
   bool IsAggressive(){return kind==WildlifeKind.Wolf||kind==WildlifeKind.Bear||kind==WildlifeKind.Boar;}
   void PickDestination(){Vector2 p=Random.insideUnitCircle*roamRadius;destination=home+new Vector3(p.x,0,p.y);chooseTimer=Random.Range(5f,11f);}
@@ -60,6 +64,6 @@ namespace MiniGTA {
   Transform Limb(string n,Vector3 pos,Material mat){GameObject p=new GameObject(n);p.transform.SetParent(transform,false);p.transform.localPosition=pos;GameObject mesh=GameObject.CreatePrimitive(PrimitiveType.Capsule);mesh.transform.SetParent(p.transform,false);mesh.transform.localPosition=new Vector3(0,-.24f,0);mesh.transform.localScale=new Vector3(.14f,.29f,.14f);Collider c=mesh.GetComponent<Collider>();if(c)Destroy(c);mesh.GetComponent<Renderer>().sharedMaterial=mat;return p.transform;}
   Transform Wing(string n,Vector3 pos,Material mat){GameObject p=new GameObject(n);p.transform.SetParent(transform,false);p.transform.localPosition=pos;GameObject mesh=GameObject.CreatePrimitive(PrimitiveType.Capsule);mesh.transform.SetParent(p.transform,false);mesh.transform.localPosition=new Vector3(0,0,.03f);mesh.transform.localScale=new Vector3(.12f,.12f,.48f);mesh.transform.localRotation=Quaternion.Euler(0,0,90);Collider c=mesh.GetComponent<Collider>();if(c)Destroy(c);mesh.GetComponent<Renderer>().sharedMaterial=mat;return p.transform;}
   Material Make(Color c){Shader s=Shader.Find("Universal Render Pipeline/Lit");if(s==null)s=Shader.Find("Standard");Material m=new Material(s);m.color=c;return m;}
-  void Animate(bool moving){stepPhase+=Time.deltaTime*(moving?moveSpeed*5f:1.5f);float a=moving?Mathf.Sin(stepPhase)*.55f:Mathf.Sin(stepPhase)*.025f;if(leftFront)leftFront.localRotation=Quaternion.Euler(a*Mathf.Rad2Deg,0,0);if(rightFront)rightFront.localRotation=Quaternion.Euler(-a*Mathf.Rad2Deg,0,0);if(leftBack)leftBack.localRotation=Quaternion.Euler(-a*Mathf.Rad2Deg,0,0);if(rightBack)rightBack.localRotation=Quaternion.Euler(a*Mathf.Rad2Deg,0,0);if(body&&kind==WildlifeKind.Bird){body.localPosition=new Vector3(0,1.15f+(moving?Mathf.Abs(Mathf.Sin(stepPhase))*.06f:0),0);if(leftWing)leftWing.localRotation=Quaternion.Euler(0,0,Mathf.Sin(stepPhase*2)*35f);if(rightWing)rightWing.localRotation=Quaternion.Euler(0,0,-Mathf.Sin(stepPhase*2)*35f);}else if(body)body.localPosition=new Vector3(0,.64f+(moving?Mathf.Abs(Mathf.Sin(stepPhase))*.025f:0),0);}
+  void Animate(bool moving){stepPhase+=Time.deltaTime*(moving?moveSpeed*5f:1.5f);float a=moving?Mathf.Sin(stepPhase)*.55f:Mathf.Sin(stepPhase)*.025f;if(head)head.localRotation=Quaternion.Euler(!moving&&(Behaviour==WildlifeBehaviour.Grazing||Behaviour==WildlifeBehaviour.Drinking)?Mathf.Sin(stepPhase*2)*12f:0,0,0);if(leftFront)leftFront.localRotation=Quaternion.Euler(a*Mathf.Rad2Deg,0,0);if(rightFront)rightFront.localRotation=Quaternion.Euler(-a*Mathf.Rad2Deg,0,0);if(leftBack)leftBack.localRotation=Quaternion.Euler(-a*Mathf.Rad2Deg,0,0);if(rightBack)rightBack.localRotation=Quaternion.Euler(a*Mathf.Rad2Deg,0,0);if(body&&kind==WildlifeKind.Bird){body.localPosition=new Vector3(0,1.15f+(moving?Mathf.Abs(Mathf.Sin(stepPhase))*.06f:0),0);if(leftWing)leftWing.localRotation=Quaternion.Euler(0,0,Mathf.Sin(stepPhase*2)*35f);if(rightWing)rightWing.localRotation=Quaternion.Euler(0,0,-Mathf.Sin(stepPhase*2)*35f);}else if(body)body.localPosition=new Vector3(0,.64f+(moving?Mathf.Abs(Mathf.Sin(stepPhase))*.025f:0),0);}
  }
 }
