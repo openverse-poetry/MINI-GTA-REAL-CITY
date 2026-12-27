@@ -13,6 +13,11 @@ namespace MiniGTA {
         public event Action<CityJob,bool> ShiftChanged;
         public event Action<int> TaskPaid;
 
+        void Update() {
+            if (Input.GetKeyDown(KeyCode.F1)) { if (OnShift) EndShift(); else StartShift(); }
+            if (Input.GetKeyDown(KeyCode.F2)) CompleteTask();
+        }
+
         public int RewardForCurrentJob {
             get {
                 switch (CurrentJob) {
