@@ -2,7 +2,7 @@ using UnityEngine;
 namespace MiniGTA {
  public class ArcadeCarController : MonoBehaviour {
   public float maxSpeed=22,acceleration=18,turnSpeed=90,enterDistance=4;
-  public ThirdPersonCamera cameraRig; public WorldChunkStreamer worldStreamer; public PolicePursuitAI police;
+  public ThirdPersonCamera cameraRig; public WorldChunkStreamer worldStreamer; public PolicePursuitAI police; public MissionSystem mission;
   PlayerController driver; float speed;
   public bool HasDriver { get { return driver != null; } }
   void Update() {
@@ -26,6 +26,7 @@ namespace MiniGTA {
    if(cameraRig)cameraRig.SetTarget(transform);
    if(worldStreamer)worldStreamer.followTarget=transform;
    if(police)police.target=transform;
+   if(mission)mission.player=transform;
    return true;
   }
   void Exit() {
@@ -38,6 +39,7 @@ namespace MiniGTA {
    if(cameraRig)cameraRig.SetTarget(driver.transform);
    if(worldStreamer)worldStreamer.followTarget=driver.transform;
    if(police)police.target=driver.transform;
+   if(mission)mission.player=driver.transform;
    driver=null; speed=0;
   }
   public void ApplySpec(VehicleSpec spec) {
