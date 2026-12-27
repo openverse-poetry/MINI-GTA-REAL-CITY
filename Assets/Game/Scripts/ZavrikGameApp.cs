@@ -43,16 +43,21 @@ namespace MiniGTA {
         public void StartNewGame() {
             PlayerPrefs.DeleteKey("MINI_GTA_REAL_CITY_SAVE_V2");
             PlayerPrefs.Save();
+            LaunchSession(false);
+        }
+
+        public void ContinueGame() {
+            LaunchSession(true);
+        }
+
+        void LaunchSession(bool loadExistingSave) {
             Time.timeScale = 1f;
             mode = AppMode.Playing;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             CityBootstrap.Launch();
-        }
-
-        public void ContinueGame() {
-            StartNewGame();
-            if (PlayerPrefs.HasKey("MINI_GTA_REAL_CITY_SAVE_V2")) StartCoroutine(LoadSaveAfterBootstrap());
+            if (loadExistingSave && PlayerPrefs.HasKey("MINI_GTA_REAL_CITY_SAVE_V2"))
+                StartCoroutine(LoadSaveAfterBootstrap());
         }
 
         IEnumerator LoadSaveAfterBootstrap() {
