@@ -9,7 +9,7 @@ namespace MiniGTA {
         public event Action<int> WantedChanged;
         float quietTimer;
 
-        void Update() {
+        void Update() {\n            if (Input.GetKeyDown(KeyCode.K)) AddCrime(1); // Prototype test: simulate a minor crime.
             if (Stars <= 0) return;
             quietTimer += Time.deltaTime;
             if (quietTimer >= quietSecondsToLoseStar) {
