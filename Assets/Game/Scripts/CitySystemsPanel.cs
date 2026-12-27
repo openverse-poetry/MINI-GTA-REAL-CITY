@@ -8,6 +8,7 @@ namespace MiniGTA {
   public bool IsOpen { get { return visible; } }
   void Awake(){catalog=Resources.Load<VehicleCatalog>("VehicleCatalog");if(!catalog){catalog=ScriptableObject.CreateInstance<VehicleCatalog>();catalog.hideFlags=HideFlags.DontSave;}}
   void Update(){
+   if(ZavrikGameApp.IsPaused)return;
    if(Input.GetKeyDown(KeyCode.B))Open(0);
    if(Input.GetKeyDown(KeyCode.V))Open(1);
    if(visible&&Input.GetKeyDown(KeyCode.Escape))Close();
