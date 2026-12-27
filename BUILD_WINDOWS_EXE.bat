@@ -7,6 +7,9 @@ if not defined UNITY_EXE (
   if exist "C:\Program Files\Unity\Hub\Editor\2022.3.20f1\Editor\Unity.exe" set "UNITY_EXE=C:\Program Files\Unity\Hub\Editor\2022.3.20f1\Editor\Unity.exe"
 )
 if not defined UNITY_EXE (
+  for /d %%V in ("C:\Program Files\Unity\Hub\Editor\2022.3.*") do if not defined UNITY_EXE if exist "%%~fV\Editor\Unity.exe" set "UNITY_EXE=%%~fV\Editor\Unity.exe"
+)
+if not defined UNITY_EXE (
   for /f "delims=" %%U in ('where Unity.exe 2^>nul') do if not defined UNITY_EXE set "UNITY_EXE=%%U"
 )
 if not defined UNITY_EXE (
