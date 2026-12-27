@@ -15,7 +15,7 @@ namespace MiniGTA {
   };
   public event Action<PropertyListing> PropertyPurchased;float incomeTimer;
   void Update(){incomeTimer+=Time.deltaTime;if(incomeTimer<60)return;incomeTimer-=60;if(!economy)return;int income=0;foreach(var item in listings)if(item.owned)income+=item.incomePerMinute;if(income>0)economy.AddCash(income);}
-  public bool BuyProperty(int index){if(!economy||index<0||index>=listings.Count)return false;var item=listings[index];if(item.owned||economy.Cash<item.price)return false;economy.Cash-=item.price;item.owned=true;PropertyPurchased?.Invoke(item);return true;}
+  public bool BuyProperty(int index){if(!economy||index<0||index>=listings.Count)return false;var item=listings[index];if(item.owned||!economy.TrySpend(item.price))return false;item.owned=true;PropertyPurchased?.Invoke(item);return true;}
   public int GetOwnedMask(){int mask=0;for(int i=0;i<listings.Count&&i<30;i++)if(listings[i].owned)mask|=1<<i;return mask;}
   public void RestoreOwnedMask(int mask){for(int i=0;i<listings.Count&&i<30;i++)listings[i].owned=(mask&(1<<i))!=0;}
  }
