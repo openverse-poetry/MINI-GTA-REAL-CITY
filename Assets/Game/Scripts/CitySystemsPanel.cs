@@ -5,6 +5,7 @@ namespace MiniGTA {
   public GameEconomy economy;public PropertyBusinessSystem properties;public JobSystem jobs;public SurvivalNeeds needs;
   public Transform player;public ThirdPersonCamera cameraRig;public WorldChunkStreamer worldStreamer;public PolicePursuitAI police;public MissionSystem mission;
   VehicleCatalog catalog;bool visible;int tab;Vector2 scroll;GUIStyle title,body;
+  public bool IsOpen { get { return visible; } }
   void Awake(){catalog=Resources.Load<VehicleCatalog>("VehicleCatalog");if(!catalog){catalog=ScriptableObject.CreateInstance<VehicleCatalog>();catalog.hideFlags=HideFlags.DontSave;}}
   void Update(){
    if(Input.GetKeyDown(KeyCode.B))Open(0);
