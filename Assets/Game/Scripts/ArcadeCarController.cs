@@ -6,7 +6,7 @@ namespace MiniGTA {
   PlayerController driver; float speed;
   public bool HasDriver { get { return driver != null; } }
   void Update() {
-   if(ZavrikGameApp.IsPaused)return;
+   if(ZavrikGameApp.IsPaused||Cursor.lockState!=CursorLockMode.Locked)return;
    if (!HasDriver) {
     PlayerController nearby=FindObjectOfType<PlayerController>();
     if (nearby && Input.GetKeyDown(KeyCode.E) && Vector3.Distance(nearby.transform.position,transform.position)<enterDistance) Enter(nearby);
