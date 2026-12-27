@@ -62,3 +62,27 @@ The prototype bootstrap now wires the new systems into the play scene:
 - `F5`: save; `F9`: load.
 
 See [EXPANSION_MILESTONE_02.md](EXPANSION_MILESTONE_02.md) for setup notes and known limitations.
+
+
+## Expansion milestone 03 — connected gameplay loop
+
+New integrated systems in this milestone:
+- Vehicle entry/exit now switches the third-person camera, police target and world-streaming follow target to the active car, then restores them on exit.
+- Runtime property menu (B) with five purchasable businesses and passive income.
+- Runtime dealership (V) connected to the vehicle catalog; purchased vehicles spawn in the world with catalog performance values.
+- Survival needs now affect walking/sprinting and low energy limits jumping. Buy food (Meal) and water (Water) or rest from the property/services panel.
+- Jobs can be selected and shifts started from the B panel; F1 toggles a shift and F2 collects a task payout.
+- HUD now displays balance, wanted stars, survival stats, current job and core controls.
+- Save data now includes needs, wanted level, job selection/progress, property ownership, fishing/hunting counters and player position.
+- Economy purchases use a balance transaction method and notify balance listeners.
+
+### Controls
+- B: properties, jobs and survival services.
+- V: vehicle dealership.
+- E: enter/exit a nearby car.
+- P: ZAVRIK OS phone.
+- F1 / F2: start/end shift / complete job task.
+- H / G: hunt / fish.
+- F5 / F9: save / load.
+
+The world, cars, police and wildlife still use prototype geometry and simple arcade logic. This repository has not been run through the Unity Editor or a player build in this environment; open it in Unity 2022.3 LTS or newer and check the Console before packaging.
