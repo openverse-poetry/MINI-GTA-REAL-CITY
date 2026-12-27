@@ -43,7 +43,7 @@ namespace MiniGTA {
                 WildlifeKind kind = (WildlifeKind)Random.Range(0, 7);
                 GameObject animal = GameObject.CreatePrimitive(kind == WildlifeKind.Bird ? PrimitiveType.Sphere : PrimitiveType.Capsule);
                 animal.name = kind.ToString() + " (placeholder)";
-                animal.transform.position = new Vector3(Random.Range(-worldSize.x/2, worldSize.x/2), 1, Random.Range(-worldSize.y/2, worldSize.y/2));
+                Vector2 spawnPoint = i < 12 ? Random.insideUnitCircle * 100f : new Vector2(Random.Range(-worldSize.x/2, worldSize.x/2), Random.Range(-worldSize.y/2, worldSize.y/2));\n                animal.transform.position = new Vector3(spawnPoint.x, 1, spawnPoint.y);
                 float scale = kind == WildlifeKind.Bear ? 1.5f : (kind == WildlifeKind.Hare ? .55f : 1f);
                 animal.transform.localScale = new Vector3(scale, scale, scale);
                 WildlifeAgent agent = animal.AddComponent<WildlifeAgent>();
