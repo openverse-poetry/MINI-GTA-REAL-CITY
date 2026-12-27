@@ -11,6 +11,7 @@ namespace MiniGTA {
         public int trophiesSold { get; private set; }
         string status = "G near water: fish | H near animal: hunt";
         public string Status { get { return status; } }
+        public void RestoreProgress(int fish, int trophies) { fishCaught = Mathf.Max(0, fish); trophiesSold = Mathf.Max(0, trophies); }
 
         void Update() {
             if (Input.GetKeyDown(KeyCode.H)) HuntNearby();
