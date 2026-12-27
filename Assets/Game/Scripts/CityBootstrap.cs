@@ -26,7 +26,7 @@ namespace MiniGTA {
    GameObject marker=GameObject.CreatePrimitive(PrimitiveType.Cylinder);marker.name="Delivery Mission";marker.transform.position=new Vector3(0,.15f,-18);marker.transform.localScale=new Vector3(2,.2f,2);marker.GetComponent<Renderer>().material.color=Color.yellow;MissionSystem mission=marker.AddComponent<MissionSystem>();mission.economy=economy;mission.player=p.transform;carController.mission=mission;
    GameHUD hud=new GameObject("HUD").AddComponent<GameHUD>();hud.economy=economy;hud.mission=mission;hud.needs=needs;hud.wanted=wanted;hud.jobs=jobs;hud.clock=clock;hud.citizens=citizens;
    CitySystemsPanel panel=new GameObject("City Systems UI").AddComponent<CitySystemsPanel>();panel.economy=economy;panel.properties=properties;panel.jobs=jobs;panel.needs=needs;panel.player=p.transform;panel.cameraRig=cameraRig;panel.worldStreamer=world;panel.police=policeAI;panel.mission=mission;
-   GameObject sun=new GameObject("Sun");sun.AddComponent<Light>().type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(50,-30,0);RenderSettings.ambientLight=new Color(.55f,.58f,.62f);Cursor.lockState=CursorLockMode.Locked;
+   GameObject sun=new GameObject("Sun");Light sunLight=sun.AddComponent<Light>();sunLight.type=LightType.Directional;clock.sun=sunLight;sun.transform.rotation=Quaternion.Euler(50,-30,0);RenderSettings.ambientLight=new Color(.55f,.58f,.62f);Cursor.lockState=CursorLockMode.Locked;
   }
  }
 }
