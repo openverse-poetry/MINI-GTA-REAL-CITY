@@ -21,7 +21,11 @@ This repository is migrating from its original Roblox prototype to Unity 3D. The
 - B: properties, jobs and survival services
 - V: vehicle dealership
 - T: talk to a nearby citizen
-- R: feed a nearby animal ($10)\n- P: ZAVRIK OS phone\n- F1/F2: start/end job shift / complete job task\n- F5/F9: save / load\n- Escape: release cursor
+- R: feed a nearby animal ($10)
+- P: ZAVRIK OS phone
+- F1/F2: start/end job shift / complete job task
+- F5/F9: save / load
+- Escape: release cursor
 
 ## Included
 Procedural city grid, third-person controller and camera, arcade car, cash HUD, delivery mission, local save/load, wanted system, prototype police pursuit, wildlife, property/business menu and vehicle dealership. This remains a foundation prototype, not a finished GTA-scale game; detailed art, audio, traffic simulation and optimization remain future work.
