@@ -34,7 +34,9 @@ namespace MiniGTA {
         }
 
         void Update() {
-            if (mode != AppMode.Playing || !Input.GetKeyDown(KeyCode.Escape) || ignoreEscapeFrame == Time.frameCount) return;
+            if (!Input.GetKeyDown(KeyCode.Escape) || ignoreEscapeFrame == Time.frameCount) return;
+            if (mode == AppMode.Paused) { ResumeGame(); return; }
+            if (mode != AppMode.Playing) return;
             CitySystemsPanel systems = FindObjectOfType<CitySystemsPanel>();
             ZavrikPhone phone = FindObjectOfType<ZavrikPhone>();
             if ((systems && systems.IsOpen) || (phone && phone.IsOpen)) return;
