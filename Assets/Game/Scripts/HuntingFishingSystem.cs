@@ -14,7 +14,7 @@ namespace MiniGTA {
         public void RestoreProgress(int fish, int trophies) { fishCaught = Mathf.Max(0, fish); trophiesSold = Mathf.Max(0, trophies); }
 
         void Update() {
-            if (ZavrikGameApp.IsPaused) return;
+            if (ZavrikGameApp.IsPaused || Cursor.lockState != CursorLockMode.Locked) return;
             if (Input.GetKeyDown(KeyCode.H)) HuntNearby();
             if (Input.GetKeyDown(KeyCode.G)) FishNearby();
         }
