@@ -20,9 +20,9 @@ namespace MiniGTA {
    ZavrikPhone phone=new GameObject("ZAVRIK OS").AddComponent<ZavrikPhone>();phone.economy=economy;phone.wanted=wanted;phone.needs=needs;
    SaveGameSystem save=new GameObject("Save System").AddComponent<SaveGameSystem>();save.economy=economy;save.needs=needs;save.wanted=wanted;save.jobs=jobs;save.properties=properties;save.hunting=hunting;save.player=p.transform;
    WildlifeSpawner wildlife=new GameObject("Wildlife Spawner").AddComponent<WildlifeSpawner>();wildlife.animalsToSpawn=45;wildlife.worldSize=new Vector2(6000,6000);wildlife.Spawn();
-   GameObject marker=GameObject.CreatePrimitive(PrimitiveType.Cylinder);marker.name="Delivery Mission";marker.transform.position=new Vector3(0,.15f,-18);marker.transform.localScale=new Vector3(2,.2f,2);marker.GetComponent<Renderer>().material.color=Color.yellow;MissionSystem mission=marker.AddComponent<MissionSystem>();mission.economy=economy;mission.player=p.transform;
+   GameObject marker=GameObject.CreatePrimitive(PrimitiveType.Cylinder);marker.name="Delivery Mission";marker.transform.position=new Vector3(0,.15f,-18);marker.transform.localScale=new Vector3(2,.2f,2);marker.GetComponent<Renderer>().material.color=Color.yellow;MissionSystem mission=marker.AddComponent<MissionSystem>();mission.economy=economy;mission.player=p.transform;carController.mission=mission;
    GameHUD hud=new GameObject("HUD").AddComponent<GameHUD>();hud.economy=economy;hud.mission=mission;hud.needs=needs;hud.wanted=wanted;hud.jobs=jobs;
-   CitySystemsPanel panel=new GameObject("City Systems UI").AddComponent<CitySystemsPanel>();panel.economy=economy;panel.properties=properties;panel.jobs=jobs;panel.needs=needs;panel.player=p.transform;panel.cameraRig=cameraRig;panel.worldStreamer=world;panel.police=policeAI;
+   CitySystemsPanel panel=new GameObject("City Systems UI").AddComponent<CitySystemsPanel>();panel.economy=economy;panel.properties=properties;panel.jobs=jobs;panel.needs=needs;panel.player=p.transform;panel.cameraRig=cameraRig;panel.worldStreamer=world;panel.police=policeAI;panel.mission=mission;
    GameObject sun=new GameObject("Sun");sun.AddComponent<Light>().type=LightType.Directional;sun.transform.rotation=Quaternion.Euler(50,-30,0);RenderSettings.ambientLight=new Color(.55f,.58f,.62f);Cursor.lockState=CursorLockMode.Locked;
   }
  }
