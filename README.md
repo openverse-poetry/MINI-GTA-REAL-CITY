@@ -18,7 +18,10 @@ This repository is migrating from its original Roblox prototype to Unity 3D. The
 - Space: jump
 - E: enter or exit the nearby car
 - F: complete a delivery near the glowing marker
-- B: properties, jobs and survival services\n- V: vehicle dealership\n- T: talk to a nearby citizen\n- R: feed a nearby animal ($10)\n- P: ZAVRIK OS phone\n- F1/F2: start/end job shift / complete job task\n- F5/F9: save / load\n- Escape: release cursor
+- B: properties, jobs and survival services
+- V: vehicle dealership
+- T: talk to a nearby citizen
+- R: feed a nearby animal ($10)\n- P: ZAVRIK OS phone\n- F1/F2: start/end job shift / complete job task\n- F5/F9: save / load\n- Escape: release cursor
 
 ## Included
 Procedural city grid, third-person controller and camera, arcade car, cash HUD, delivery mission, local save/load, wanted system, prototype police pursuit, wildlife, property/business menu and vehicle dealership. This remains a foundation prototype, not a finished GTA-scale game; detailed art, audio, traffic simulation and optimization remain future work.
@@ -36,7 +39,7 @@ New gameplay foundation scripts are available under `Assets/Game/Scripts/`:
 
 See [EXPANSION_MILESTONE_01.md](EXPANSION_MILESTONE_01.md) for setup instructions and limitations.
 
-**Important:** this milestone is a code foundation, not a finished feature-complete game. The existing city generator is still a small prototype; the 6 × 6 km streaming world, final animal/car assets, fishing/hunting interactions, police AI, dealership integration, smartphone apps and save persistence are not implemented yet. Open and test in Unity 2022.3 LTS or newer.
+**Important:** this is an evolving foundation prototype, not a finished feature-complete game. The city still uses procedural placeholder geometry; see the later milestones for streaming, police, vehicle, save, resident and wildlife systems. Open and validate in Unity 2022.3 LTS or newer.
 
 
 ## Expansion milestone 02 — ZAVRIK CITY systems
