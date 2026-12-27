@@ -47,7 +47,7 @@ namespace MiniGTA {
                 float scale = kind == WildlifeKind.Bear ? 1.5f : (kind == WildlifeKind.Hare ? .55f : 1f);
                 animal.transform.localScale = new Vector3(scale, scale, scale);
                 WildlifeAgent agent = animal.AddComponent<WildlifeAgent>();
-                float speed = kind == WildlifeKind.Hare || kind == WildlifeKind::Fox ? 3.2f : 1.8f;
+                float speed = kind == WildlifeKind.Hare || kind == WildlifeKind.Fox ? 3.2f : 1.8f;
                 agent.Initialize(kind, speed, Random.Range(8f, 28f));
             }
         }
