@@ -30,7 +30,7 @@ namespace MiniGTA {
   void OnGUI(){
    if(promptStyle==null){promptStyle=new GUIStyle(GUI.skin.label);promptStyle.fontSize=16;promptStyle.normal.textColor=Color.white;dialogStyle=new GUIStyle(promptStyle);dialogStyle.wordWrap=true;dialogStyle.fontSize=15;}
    bool hasPrompt=nearestCitizen||nearestAnimal;
-   if(hasPrompt){GUI.color=new Color(0,0,0,.72f);GUI.Box(new Rect(12,Screen.height-92,520,72),GUIContent.none);GUI.color=Color.white;string line="";if(nearestCitizen)line+="T — поговорить: "+nearestCitizen.CitizenName+" ("+nearestCitizen.RoleLabel+")";if(nearestAnimal){if(line.Length>0)line+="   |   ";line+="R — покормить "+nearestAnimal.kind+" ($10)";}GUI.Label(new Rect(25,Screen.height-84,495,52),line,promptStyle);}
+   if(hasPrompt){GUI.color=new Color(0,0,0,.72f);GUI.Box(new Rect(12,Screen.height-92,520,72),GUIContent.none);GUI.color=Color.white;string line="";if(nearestCitizen)line+="T — поговорить: "+nearestCitizen.CitizenName+" ("+nearestCitizen.RoleLabel+" · "+nearestCitizen.ActivityLabel+")";if(nearestAnimal){if(line.Length>0)line+="   |   ";line+="R — покормить "+nearestAnimal.kind+" ($10)";}GUI.Label(new Rect(25,Screen.height-84,495,52),line,promptStyle);}
    if(messageTimer>0){GUI.color=new Color(0,0,0,.82f);GUI.Box(new Rect(Screen.width*.5f-260,Screen.height-210,520,104),GUIContent.none);GUI.color=Color.white;GUI.Label(new Rect(Screen.width*.5f-245,Screen.height-198,490,82),message,dialogStyle);}
   }
  }
