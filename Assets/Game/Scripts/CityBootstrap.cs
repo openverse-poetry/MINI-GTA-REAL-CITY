@@ -1,8 +1,7 @@
 using UnityEngine;
 namespace MiniGTA {
  public class CityBootstrap:MonoBehaviour{
-  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-  static void StartGame(){if(FindObjectOfType<CityBootstrap>())return;new GameObject("ZAVRIK CITY Bootstrap").AddComponent<CityBootstrap>();}
+  public static CityBootstrap Launch(){CityBootstrap current=FindObjectOfType<CityBootstrap>();if(current)return current;return new GameObject("ZAVRIK CITY Bootstrap").AddComponent<CityBootstrap>();}
   void Start(){
    new GameObject("City Generator").AddComponent<CityGenerator>().Generate();
    CityWorldClock clock=new GameObject("City World Clock").AddComponent<CityWorldClock>();clock.dayLengthMinutes=24f;
