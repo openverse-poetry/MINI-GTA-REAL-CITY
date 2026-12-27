@@ -37,3 +37,28 @@ New gameplay foundation scripts are available under `Assets/Game/Scripts/`:
 See [EXPANSION_MILESTONE_01.md](EXPANSION_MILESTONE_01.md) for setup instructions and limitations.
 
 **Important:** this milestone is a code foundation, not a finished feature-complete game. The existing city generator is still a small prototype; the 6 × 6 km streaming world, final animal/car assets, fishing/hunting interactions, police AI, dealership integration, smartphone apps and save persistence are not implemented yet. Open and test in Unity 2022.3 LTS or newer.
+
+
+## Expansion milestone 02 — ZAVRIK CITY systems
+
+The prototype bootstrap now wires the new systems into the play scene:
+- 6 × 6 km chunk-streamed terrain prototype (250 m tiles, local loading radius).
+- Forest tree placeholders, road strips and river sections outside the central city.
+- Survival stats, job shifts, wanted level and a simple police pursuer.
+- ZAVRIK OS phone overlay (press `P`).
+- Hunting and fishing interaction scripts.
+- Property/business purchase and passive-income API.
+- Local save/load (F5 save, F9 load).
+- Starter wildlife spawned near the player and across the world.
+
+### Current controls
+- `WASD`: move / drive; `Shift`: sprint; `Space`: jump.
+- `E`: enter/exit nearby vehicle.
+- `F`: complete delivery when standing at the yellow marker.
+- `H`: hunt a nearby animal; `G`: fish near a generated river.
+- `F1`: start/end a job shift; `F2`: complete a job task and collect pay.
+- `K`: simulate a minor crime for wanted-system testing.
+- `P`: open/close ZAVRIK OS.
+- `F5`: save; `F9`: load.
+
+See [EXPANSION_MILESTONE_02.md](EXPANSION_MILESTONE_02.md) for setup notes and known limitations.
