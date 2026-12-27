@@ -9,12 +9,12 @@ namespace MiniGTA {
         public int trophyReward = 180;
         public int fishCaught { get; private set; }
         public int trophiesSold { get; private set; }
-        string status = "F near water: fish | H near animal: hunt";
+        string status = "G near water: fish | H near animal: hunt";
         public string Status { get { return status; } }
 
         void Update() {
             if (Input.GetKeyDown(KeyCode.H)) HuntNearby();
-            if (Input.GetKeyDown(KeyCode.F)) FishNearby();
+            if (Input.GetKeyDown(KeyCode.G)) FishNearby();
         }
         public bool HuntNearby() {
             WildlifeAgent[] animals = FindObjectsOfType<WildlifeAgent>();
