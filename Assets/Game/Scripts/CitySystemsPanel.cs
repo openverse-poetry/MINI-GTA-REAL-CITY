@@ -3,7 +3,7 @@ namespace MiniGTA {
  /// <summary>In-game property, dealership, job and survival menu. B opens properties; V opens dealership.</summary>
  public class CitySystemsPanel:MonoBehaviour {
   public GameEconomy economy;public PropertyBusinessSystem properties;public JobSystem jobs;public SurvivalNeeds needs;
-  public Transform player;public ThirdPersonCamera cameraRig;public WorldChunkStreamer worldStreamer;public PolicePursuitAI police;
+  public Transform player;public ThirdPersonCamera cameraRig;public WorldChunkStreamer worldStreamer;public PolicePursuitAI police;public MissionSystem mission;
   VehicleCatalog catalog;bool visible;int tab;Vector2 scroll;GUIStyle title,body;
   void Awake(){catalog=Resources.Load<VehicleCatalog>("VehicleCatalog");if(!catalog){catalog=ScriptableObject.CreateInstance<VehicleCatalog>();catalog.hideFlags=HideFlags.DontSave;}}
   void Update(){
@@ -63,7 +63,7 @@ namespace MiniGTA {
    if(!economy.TrySpend(spec.purchasePrice))return;
    GameObject car=GameObject.CreatePrimitive(PrimitiveType.Cube);car.transform.position=player.position+player.forward*5+player.right*2;car.transform.rotation=player.rotation;car.transform.localScale=new Vector3(2,1,4);
    car.GetComponent<Renderer>().material.color=new Color(Random.Range(.15f,.9f),Random.Range(.15f,.9f),Random.Range(.15f,.9f));
-   ArcadeCarController controller=car.AddComponent<ArcadeCarController>();controller.ApplySpec(spec);controller.cameraRig=cameraRig;controller.worldStreamer=worldStreamer;controller.police=police;
+   ArcadeCarController controller=car.AddComponent<ArcadeCarController>();controller.ApplySpec(spec);controller.cameraRig=cameraRig;controller.worldStreamer=worldStreamer;controller.police=police;controller.mission=mission;
   }
  }
 }
