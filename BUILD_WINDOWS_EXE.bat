@@ -30,7 +30,7 @@ echo   ZAVRIK CITY - Windows x64 build
 echo ============================================
 echo Using: %UNITY_EXE%
 echo.
-"%UNITY_EXE%" -batchmode -quit -buildTarget Win64 -projectPath "%CD%" -executeMethod MiniGTA.EditorTools.ZavrikBuildTools.BuildWindows64FromCommandLine -logFile "%CD%\Build\build.log"
+"%UNITY_EXE%" -batchmode -quit -buildTarget StandaloneWindows64 -projectPath "%CD%" -executeMethod MiniGTA.EditorTools.ZavrikBuildTools.BuildWindows64FromCommandLine -logFile "%CD%\Build\build.log"
 set "BUILD_EXIT=%ERRORLEVEL%"
 if not "%BUILD_EXIT%"=="0" (
   echo.
