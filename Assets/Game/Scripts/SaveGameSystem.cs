@@ -8,6 +8,7 @@ namespace MiniGTA {
  }
  public class SaveGameSystem:MonoBehaviour{
   public GameEconomy economy;public SurvivalNeeds needs;public WantedSystem wanted;public JobSystem jobs;public PropertyBusinessSystem properties;public HuntingFishingSystem hunting;public Transform player;
+  public float autoSaveInterval=180f;float autoSaveTimer;
   const string SaveKey="MINI_GTA_REAL_CITY_SAVE_V2";
   public void Save(){
    MiniGTASaveData d=new MiniGTASaveData();d.cash=economy?economy.Cash:0;
@@ -18,12 +19,19 @@ namespace MiniGTA {
    PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(d));PlayerPrefs.Save();
   }
   public bool Load(){
-   if(!PlayerPrefs.HasKey(SaveKey))return false;MiniGTASaveData d=JsonUtility.FromJson<MiniGTASaveData>(PlayerPrefs.GetString(SaveKey));if(d==null)return false;
+   if(!PlayerPrefs.HasKey(SaveKey))return false;
+   MiniGTASaveData d=JsonUtility.FromJson<MiniGTASaveData>(PlayerPrefs.GetString(SaveKey));if(d==null)return false;
    if(economy)economy.SetCash(d.cash);if(needs)needs.Restore(d.hunger,d.thirst,d.energy);if(wanted)wanted.RestoreStars(d.wantedStars);
    if(jobs){jobs.RestoreCompletedTasks(d.completedJobTasks);jobs.SetJob((CityJob)Mathf.Clamp(d.currentJob,0,System.Enum.GetValues(typeof(CityJob)).Length-1));}
    if(properties)properties.RestoreOwnedMask(d.ownedProperties);if(hunting)hunting.RestoreProgress(d.fishCaught,d.trophiesSold);
    if(player)player.position=new Vector3(d.playerX,d.playerY,d.playerZ);return true;
   }
-  void Update(){if(Input.GetKeyDown(KeyCode.F5))Save();if(Input.GetKeyDown(KeyCode.F9))Load();}
+  void Update(){
+   if(Input.GetKeyDown(KeyCode.F5))Save();
+   if(Input.GetKeyDown(KeyCode.F9))Load();
+   if(!ZavrikGameApp.IsPaused){autoSaveTimer+=Time.deltaTime;if(autoSaveTimer>=Mathf.Max(30f,autoSaveInterval)){autoSaveTimer=0;Save();}}
+  }
+  void OnApplicationPause(bool paused){if(paused)Save();}
+  void OnApplicationQuit(){Save();}
  }
 }
