@@ -32,7 +32,7 @@ namespace MiniGTA {
             }
         }
 
-        public void SetJob(CityJob job) { if (OnShift) EndShift(); CurrentJob = job; }
+        public void RestoreCompletedTasks(int value) { completedTasks = Mathf.Max(0, value); }\n        public void SetJob(CityJob job) { if (OnShift) EndShift(); CurrentJob = job; }
         public void StartShift() { if (OnShift) return; OnShift = true; ShiftChanged?.Invoke(CurrentJob, true); }
         public void EndShift() { if (!OnShift) return; OnShift = false; ShiftChanged?.Invoke(CurrentJob, false); }
         public bool CompleteTask() {
