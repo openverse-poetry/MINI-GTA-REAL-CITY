@@ -10,7 +10,13 @@ This repository is migrating from its original Roblox prototype to Unity 3D. The
 1. Download ZIP and extract it.
 2. In Unity Hub choose Add > Add project from disk and select this folder.
 3. Open with Unity 2022.3 LTS or newer and press Play.
-4. CityBootstrap creates the prototype world automatically when a scene loads.
+4. The Editor setup script creates the startup scene and build settings. Press Play to open the ZAVRIK CITY desktop-style main menu.
+
+## Build a Windows application
+- Install Unity 2022.3.20f1 with Windows Build Support (Mono).
+- Open this folder in Unity Hub and wait for import; the startup scene is generated automatically.
+- Build with `BUILD_WINDOWS_EXE.bat` or Unity menu `ZAVRIK CITY → 2. Build Windows x64`.
+- The EXE and its required data folder are written to `Build/Windows/`. See `FIRST_BUILD_RU.md`.
 
 ## Controls
 - WASD: move / drive
@@ -25,7 +31,7 @@ This repository is migrating from its original Roblox prototype to Unity 3D. The
 - P: ZAVRIK OS phone
 - F1/F2: start/end job shift / complete job task
 - F5/F9: save / load
-- Escape: release cursor
+- Escape: pause / resume or close an open panel
 
 ## Included
 Procedural city grid, third-person controller and camera, arcade car, cash HUD, delivery mission, local save/load, wanted system, prototype police pursuit, wildlife, property/business menu and vehicle dealership. This remains a foundation prototype, not a finished GTA-scale game; detailed art, audio, traffic simulation and optimization remain future work.
