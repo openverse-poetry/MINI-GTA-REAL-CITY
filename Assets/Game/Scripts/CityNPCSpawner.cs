@@ -10,7 +10,7 @@ namespace MiniGTA {
   public void Spawn(){
    if(Population>0)return;Random.State previous=Random.state;Random.InitState(seed);
    for(int i=0;i<citizenCount;i++){
-    CitizenRole role=roles[i%roles.Length];Vector3 home=SidewalkPoint();Vector3 work=SidewalkPoint();Vector3 leisure=SidewalkPoint();
+    CitizenRole role=roles[i%roles.Length];Vector3 home=(player&&i<6)?player.position+new Vector3(Random.Range(-12f,12f),-1f,Random.Range(-12f,12f)):SidewalkPoint();Vector3 work=SidewalkPoint();Vector3 leisure=SidewalkPoint();
     GameObject citizen=new GameObject("Citizen "+names[i%names.Length]);citizen.transform.position=home;
     CitizenNPCAgent agent=citizen.AddComponent<CitizenNPCAgent>();agent.Initialize(names[i%names.Length],role,home,work,leisure,player,clock);Population++;
    }
